@@ -1,0 +1,50 @@
+{
+  "name": "kantesti",
+  "version": "1.0.0",
+  "description": "The official TypeScript and JavaScript library for the Kantesti API",
+  "keywords": ["kantesti", "blood test", "laboratory", "health", "fhir", "hl7", "api"],
+  "homepage": "https://www.kantesti.net/api/",
+  "bugs": {
+    "url": "https://github.com/emirhanai/kantesti-node/issues",
+    "email": "api@kantesti.net"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emirhanai/kantesti-node.git"
+  },
+  "license": "MIT",
+  "author": "Kantesti Ltd <api@kantesti.net>",
+  "contributors": ["Julian Emirhan Bulut"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json",
+    "test": "npm run build && node --test test/client.test.mjs test/package.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^7.1.2"
+  }
+}
